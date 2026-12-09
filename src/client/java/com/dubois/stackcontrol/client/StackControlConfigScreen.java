@@ -154,6 +154,9 @@ public class StackControlConfigScreen extends Screen {
 	}
 
 	private void populateGeneral() {
+		this.list.addConfigEntry(new SectionHeaderEntry(Component.translatable("screen.stack-control.section.presets")));
+		this.list.addConfigEntry(new PresetsRowEntry());
+
 		this.list.addConfigEntry(new SectionHeaderEntry(Component.translatable("screen.stack-control.section.general")));
 		this.list.addConfigEntry(new ToggleEntry(Component.translatable("screen.stack-control.option.enabled"),
 				() -> draft.enabled, v -> draft.enabled = v));
@@ -292,6 +295,72 @@ public class StackControlConfigScreen extends Screen {
 	}
 
 	private abstract static class ConfigEntry extends ContainerObjectSelectionList.Entry<ConfigEntry> {
+	}
+
+	private void applyPreset(String presetName, int stack64, int stack16, int categorySize, int enderPearlSize) {
+		this.draft.enabled = true;
+		this.draft.maxAllowedStackSize = StackControlConfig.ABSOLUTE_LIMIT;
+		this.draft.keepDamageableItemsAtOne = true;
+		this.draft.keepContainerItemsAtOne = true;
+		this.draft.rulesByVanillaStackSize.put("64", stack64);
+		this.draft.rulesByVanillaStackSize.put("16", stack16);
+		this.draft.rulesByVanillaStackSize.put("1", 1);
+
+		for (String key : KNOWN_CATEGORIES) {
+			if (key.equals("banners") || key.equals("signs")) {
+				this.draft.categoryOverrides.put(key, Math.max(64, categorySize));
+			} else {
+				this.draft.categoryOverrides.put(key, categorySize);
+			}
+		}
+		this.draft.itemOverrides.put("minecraft:ender_pearl", enderPearlSize);
+		this.draft.itemOverrides.put("minecraft:totem_of_undying", 1);
+
+		this.statusMessage = Component.translatable("screen.stack-control.status.preset_applied", presetName);
+		this.statusColor = 0xFF66FFAA;
+		this.rebuildWidgets();
+	}
+
+	private final class PresetsRowEntry extends ConfigEntry {
+		private final List<Button> buttons;
+
+		PresetsRowEntry() {
+			Button vanillaPlus = Button.builder(Component.literal("Vanilla+"),
+					btn -> applyPreset("Vanilla+", 64, 64, 16, 64)).bounds(0, 0, 76, 20).build();
+			Button builder = Button.builder(Component.literal("Builder 256"),
+					btn -> applyPreset("Builder (256)", 256, 64, 16, 64)).bounds(0, 0, 78, 20).build();
+			Button mega = Button.builder(Component.literal("Mega 10K"),
+					btn -> applyPreset("Mega (10K)", 10_000, 1_000, 64, 1_000)).bounds(0, 0, 76, 20).build();
+			Button unlimited = Button.builder(Component.literal("Max 1M").withStyle(ChatFormatting.AQUA),
+					btn -> applyPreset("Unlimited (1M)", 1_000_000, 1_000_000, 1_000, 1_000_000)).bounds(0, 0, 76, 20).build();
+			this.buttons = List.of(vanillaPlus, builder, mega, unlimited);
+		}
+
+		@Override
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+			int count = this.buttons.size();
+			int gap = 4;
+			int totalW = this.getContentWidth() - 4;
+			int btnW = Math.max(52, (totalW - gap * (count - 1)) / count);
+			int x = this.getContentX() + 2;
+			int y = this.getContentY() + 1;
+			for (Button btn : this.buttons) {
+				btn.setWidth(btnW);
+				btn.setPosition(x, y);
+				btn.extractRenderState(graphics);
+				x += btnW + gap;
+			}
+		}
+
+		@Override
+		public List<? extends GuiEventListener> children() {
+			return this.buttons;
+		}
+
+		@Override
+		public List<? extends NarratableEntry> narratables() {
+			return this.buttons;
+		}
 	}
 
 	private final class SectionHeaderEntry extends ConfigEntry {

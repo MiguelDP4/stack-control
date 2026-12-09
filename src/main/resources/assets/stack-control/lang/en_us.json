@@ -5,6 +5,7 @@
   "screen.stack-control.tab.items": "Items",
   "screen.stack-control.tab.tags": "Tags",
 
+  "screen.stack-control.section.presets": "Quick Presets (1-click)",
   "screen.stack-control.section.general": "General Options",
   "screen.stack-control.section.vanilla_rules": "Rules by Original Vanilla Stack Size",
   "screen.stack-control.section.categories": "Categories (set 0 to disable a category)",
@@ -45,6 +46,7 @@
   "screen.stack-control.status.invalid_key": "Enter a valid item ID or tag before adding.",
   "screen.stack-control.status.added": "Added: %s = %s",
   "screen.stack-control.status.removed": "Removed: %s",
+  "screen.stack-control.status.preset_applied": "Applied preset: %s (click Save & Apply to confirm)",
 
   "tooltip.stack-control.exact_count": "Stack: %s / %s",
   "command.stack-control.reloaded": "[Stack Control] Configuration reloaded from %s",
