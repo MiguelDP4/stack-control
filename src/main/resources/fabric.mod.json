@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "stack-control",
+	"version": "${version}",
+	"name": "Stack Control",
+	"description": "Configurable item stack sizes (up to 1,000,000) via JSON rules by original stack size, category, tag, or exact item ID.",
+	"authors": [
+		"Miguel Dubois"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/stack-control/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.dubois.stackcontrol.StackControlMod"
+		],
+		"client": [
+			"com.dubois.stackcontrol.client.StackControlClient"
+		],
+		"modmenu": [
+			"com.dubois.stackcontrol.client.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"stack-control.mixins.json",
+		{
+			"config": "stack-control.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

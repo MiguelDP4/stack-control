@@ -1,0 +1,52 @@
+{
+  "screen.stack-control.title": "Stack Control — Configuración",
+  "screen.stack-control.tab.general": "General",
+  "screen.stack-control.tab.categories": "Categorías",
+  "screen.stack-control.tab.items": "Ítems",
+  "screen.stack-control.tab.tags": "Tags",
+
+  "screen.stack-control.section.general": "Opciones Generales",
+  "screen.stack-control.section.vanilla_rules": "Reglas según tamaño vanilla original",
+  "screen.stack-control.section.categories": "Categorías (pon 0 para desactivar una categoría)",
+  "screen.stack-control.section.items": "Overrides por ID exacto de ítem (máxima prioridad)",
+  "screen.stack-control.section.tags": "Overrides por Tag de ítems (ej. #minecraft:beds, #c:ingots)",
+
+  "screen.stack-control.option.enabled": "Activar Stack Control",
+  "screen.stack-control.option.max_limit": "Límite máximo global (1 - 1,000,000)",
+  "screen.stack-control.option.keep_damageable": "Mantener herramientas/armaduras en 1",
+  "screen.stack-control.option.keep_containers": "Mantener Shulkers/Bundles en 1",
+  "screen.stack-control.option.compact_gui": "Formato compacto en slots (1.2K, 1M)",
+  "screen.stack-control.option.tooltip_exact": "Mostrar cantidad exacta en tooltip",
+  "screen.stack-control.option.vanilla_64": "Ítems vanilla de 64  →",
+  "screen.stack-control.option.vanilla_16": "Ítems vanilla de 16  →",
+  "screen.stack-control.option.vanilla_1": "Ítems vanilla de 1   →",
+
+  "screen.stack-control.category.potions": "Pociones (potions)",
+  "screen.stack-control.category.stewsAndSoups": "Sopas y estofados (stewsAndSoups)",
+  "screen.stack-control.category.buckets": "Cubetas (buckets)",
+  "screen.stack-control.category.beds": "Camas (beds)",
+  "screen.stack-control.category.boatsAndRafts": "Botes y balsas (boatsAndRafts)",
+  "screen.stack-control.category.minecarts": "Vagonetas (minecarts)",
+  "screen.stack-control.category.saddles": "Monturas (saddles)",
+  "screen.stack-control.category.enchantedBooks": "Libros encantados (enchantedBooks)",
+  "screen.stack-control.category.musicDiscs": "Discos de música (musicDiscs)",
+  "screen.stack-control.category.banners": "Estandartes (banners)",
+  "screen.stack-control.category.signs": "Carteles (signs)",
+
+  "screen.stack-control.button.reset": "Restablecer",
+  "screen.stack-control.button.open_json": "Abrir JSON",
+  "screen.stack-control.button.cancel": "Cancelar",
+  "screen.stack-control.button.save": "Guardar y Aplicar",
+  "screen.stack-control.button.add": "+ Agregar",
+  "screen.stack-control.button.on": "ON",
+  "screen.stack-control.button.off": "OFF",
+
+  "screen.stack-control.status.reset": "Valores restablecidos (pulsa Guardar para aplicar)",
+  "screen.stack-control.status.invalid_key": "Escribe un ID o tag válido antes de agregar.",
+  "screen.stack-control.status.added": "Agregado: %s = %s",
+  "screen.stack-control.status.removed": "Eliminado: %s",
+
+  "tooltip.stack-control.exact_count": "Stack: %s / %s",
+  "command.stack-control.reloaded": "[Stack Control] Configuración recargada desde %s",
+  "command.stack-control.hold_item": "[Stack Control] Sostén un ítem en la mano principal."
+}
