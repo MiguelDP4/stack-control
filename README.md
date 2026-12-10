@@ -93,6 +93,9 @@
 - **Required:** [Fabric API](https://modrinth.com/mod/fabric-api)
 - **Optional:** [Mod Menu](https://modrinth.com/mod/modmenu) (for the in-game configuration screen)
 
+> [!WARNING]
+> **Uninstalling from an existing world:** Vanilla Minecraft rejects any saved `ItemStack` whose count exceeds vanilla limits (especially stacks above `99`, or items exceeding their vanilla max like `64` ender pearls or `16` potions). If you remove **Stack Control** from a world that currently contains oversized stacks, Minecraft will discard those stacks when loading the world. Always **back up your world** or split oversized stacks down to vanilla limits (`≤ 64` / `≤ 16` / `1`) before uninstalling.
+
 ## License
 
 MIT License — Created by Miguel Dubois ([MiguelDP4](https://github.com/MiguelDP4)).
